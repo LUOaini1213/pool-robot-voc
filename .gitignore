@@ -1,0 +1,6 @@
+# Review text, app ids, brand names and the named comparison table stay on the author's machine
+private/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
