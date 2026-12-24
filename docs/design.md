@@ -80,3 +80,8 @@ one-page brief stay on the author's machine.
 - 2026-12-24, before any review was read: the app first picked as Brand B turned out to be a thermostat
   app from a maker that also sells pool robots. It broke the "only for pool robots" rule and was dropped.
   The remaining brands moved up one letter and the next brand by US ratings became Brand F.
+- After the ranking was known: the issues behind each product change were grouped (app failure or log-in;
+  connection or pairing; control, schedule or status). Shares for the groups count a review once.
+- After the check: the definition of app faults had already been narrowed while writing the rules. A bare "does not
+  work" is `other`, so that vague reviews cannot decide the top complaint. The rules were not changed after the check.
+- The optional look at 2023 retail reviews was dropped. The data set's page states no licence.

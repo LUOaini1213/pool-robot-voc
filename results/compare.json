@@ -1,0 +1,21 @@
+{
+ "models": 8,
+ "brands": 6,
+ "fields": 15,
+ "cells": 120,
+ "cells_not_stated": 26,
+ "checked_on": [
+  "2026-12-24"
+ ],
+ "price_from": 499,
+ "price_to": 2299,
+ "say_start_on_robot": 2,
+ "say_5ghz": 2,
+ "say_24ghz_only": 1,
+ "say_bluetooth_only": 2,
+ "wireless_not_stated": 3,
+ "say_control_under_water": 1,
+ "say_done_alert": 2,
+ "say_comes_to_edge": 7,
+ "say_schedule": 5
+}

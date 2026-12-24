@@ -36,13 +36,30 @@ def rows_and_keys():
     return sorted(out, key=lambda r: r["id"]), ids, {"pulled": len(raw), **dropped}
 
 
+def simple_labels(ids: dict) -> None:
+    """Labels of the plain comparison method, only for the 100 checked reviews."""
+    checked = ROOT / "data" / "check_ai.csv"
+    if not checked.exists():
+        return
+    names = json.loads((PRIV / "names.json").read_text(encoding="utf-8"))
+    text = {ids[r["key"]]: r for r in json.loads((PRIV / "reviews.json").read_text(encoding="utf-8")) if r["key"] in ids}
+    with open(ROOT / "data" / "check_simple.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["id", *ISSUES])
+        for row in csv.DictReader(open(checked, encoding="utf-8")):
+            r = text[row["id"]]
+            hits = label(mask(r["title"], names), mask(r["text"], names), kind="simple")
+            w.writerow([row["id"], *[int(i in hits) for i in ISSUES]])
+
+
 def main():
-    rows, _, counts = rows_and_keys()
+    rows, ids, counts = rows_and_keys()
     with open(ROOT / "data" / "labels.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, FIELDS, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     (ROOT / "data" / "cleaning.json").write_text(json.dumps(counts, indent=1) + "\n", encoding="utf-8", newline="\n")
+    simple_labels(ids)
     print(len(rows), counts)
 
 

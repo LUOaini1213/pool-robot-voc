@@ -1,0 +1,114 @@
+{
+ "mutations": 18,
+ "caught": 18,
+ "results": [
+  {
+   "file": "poolvoc/dataset.py",
+   "broken": "repeated texts are kept",
+   "caught": true,
+   "by": "test_cleaning_drops_empty_and_repeated"
+  },
+  {
+   "file": "poolvoc/dataset.py",
+   "broken": "other languages enter the split",
+   "caught": true,
+   "by": "test_split_is_low_star_english_only_and_40_60"
+  },
+  {
+   "file": "poolvoc/dataset.py",
+   "broken": "curly apostrophes break the rules",
+   "caught": true,
+   "by": "test_each_issue_is_found"
+  },
+  {
+   "file": "poolvoc/dataset.py",
+   "broken": "wrong split between tuning and checking",
+   "caught": true,
+   "by": "test_split_is_low_star_english_only_and_40_60"
+  },
+  {
+   "file": "poolvoc/rules.py",
+   "broken": "keywords match inside other words",
+   "caught": true,
+   "by": "test_rules_stay_quiet"
+  },
+  {
+   "file": "poolvoc/rules.py",
+   "broken": "titles are ignored",
+   "caught": true,
+   "by": "test_title_counts"
+  },
+  {
+   "file": "poolvoc/fetch.py",
+   "broken": "the app's own entry is read as a review",
+   "caught": true,
+   "by": "test_parse_feed_keeps_no_identity"
+  },
+  {
+   "file": "poolvoc/fetch.py",
+   "broken": "retries ask the same empty address",
+   "caught": true,
+   "by": "test_pull_retries_empty_pages_and_reports_gaps"
+  },
+  {
+   "file": "poolvoc/fetch.py",
+   "broken": "a later pull overwrites the first copy",
+   "caught": true,
+   "by": "test_merge_keeps_first_copy"
+  },
+  {
+   "file": "poolvoc/stats.py",
+   "broken": "the interval is not a Wilson interval",
+   "caught": true,
+   "by": "test_wilson_known_value"
+  },
+  {
+   "file": "poolvoc/stats.py",
+   "broken": "equal-brand shares follow brand size",
+   "caught": true,
+   "by": "test_equal_brand_share_ignores_brand_size"
+  },
+  {
+   "file": "poolvoc/stats.py",
+   "broken": "ties are counted twice",
+   "caught": true,
+   "by": "test_first_place"
+  },
+  {
+   "file": "poolvoc/stats.py",
+   "broken": "redraws ignore brands",
+   "caught": true,
+   "by": "test_first_place"
+  },
+  {
+   "file": "poolvoc/stats.py",
+   "broken": "a partly right review counts as fully right",
+   "caught": true,
+   "by": "test_score"
+  },
+  {
+   "file": "run.py",
+   "broken": "a brand with too few reviews is ranked",
+   "caught": true,
+   "by": "test_results_and_readme_are_current"
+  },
+  {
+   "file": "run.py",
+   "broken": "a review with two problems counts twice",
+   "caught": true,
+   "by": "test_results_and_readme_are_current"
+  },
+  {
+   "file": "tools/summarise_compare.py",
+   "broken": "table cells without a source pass",
+   "caught": true,
+   "by": "test_compare_refuses_cells_without_source"
+  },
+  {
+   "file": "tools/fetch_recalls.py",
+   "broken": "the same recall is counted twice",
+   "caught": true,
+   "by": "test_recalls"
+  }
+ ]
+}

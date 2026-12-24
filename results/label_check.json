@@ -1,0 +1,129 @@
+{
+ "checked_by": "an AI assistant, which also wrote the rules",
+ "rules": {
+  "n": 100,
+  "exact": 51,
+  "exact_ci": [
+   41.3,
+   60.6
+  ],
+  "tp": 115,
+  "fp": 33,
+  "fn": 35,
+  "precision": 0.777,
+  "recall": 0.767,
+  "f1": 0.772
+ },
+ "simple": {
+  "n": 100,
+  "exact": 30,
+  "exact_ci": [
+   21.9,
+   39.6
+  ],
+  "tp": 70,
+  "fp": 31,
+  "fn": 80,
+  "precision": 0.693,
+  "recall": 0.467,
+  "f1": 0.558
+ },
+ "per_issue": {
+  "connection": {
+   "reader": 32,
+   "rules": 30,
+   "both": 27,
+   "precision": 0.9,
+   "recall": 0.84,
+   "usable": true
+  },
+  "pairing": {
+   "reader": 12,
+   "rules": 7,
+   "both": 6,
+   "precision": 0.86,
+   "recall": 0.5,
+   "usable": true
+  },
+  "account_login": {
+   "reader": 28,
+   "rules": 26,
+   "both": 25,
+   "precision": 0.96,
+   "recall": 0.89,
+   "usable": true
+  },
+  "app_fault": {
+   "reader": 37,
+   "rules": 45,
+   "both": 32,
+   "precision": 0.71,
+   "recall": 0.86,
+   "usable": true
+  },
+  "control_schedule": {
+   "reader": 14,
+   "rules": 15,
+   "both": 11,
+   "precision": 0.73,
+   "recall": 0.79,
+   "usable": true
+  },
+  "battery_charging": {
+   "reader": 1,
+   "rules": 0,
+   "both": 0,
+   "precision": null,
+   "recall": 0.0,
+   "usable": false
+  },
+  "missed_spots": {
+   "reader": 3,
+   "rules": 2,
+   "both": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "usable": false
+  },
+  "wall_climbing": {
+   "reader": 0,
+   "rules": 2,
+   "both": 0,
+   "precision": 0.0,
+   "recall": null,
+   "usable": false
+  },
+  "filter_cleaning": {
+   "reader": 1,
+   "rules": 1,
+   "both": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "usable": false
+  },
+  "stranded_offline": {
+   "reader": 2,
+   "rules": 2,
+   "both": 1,
+   "precision": 0.5,
+   "recall": 0.5,
+   "usable": false
+  },
+  "robot_breakdown": {
+   "reader": 8,
+   "rules": 4,
+   "both": 3,
+   "precision": 0.75,
+   "recall": 0.38,
+   "usable": true
+  },
+  "support_returns": {
+   "reader": 12,
+   "rules": 14,
+   "both": 10,
+   "precision": 0.71,
+   "recall": 0.83,
+   "usable": true
+  }
+ }
+}

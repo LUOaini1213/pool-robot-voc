@@ -1,0 +1,46 @@
+{
+ "controls_without_app": {
+  "issues": [
+   "app_fault",
+   "account_login"
+  ],
+  "reviews": 554,
+  "of": 916,
+  "share": 60.5,
+  "low": 57.3,
+  "high": 63.6,
+  "equal_brand_share": 50.4,
+  "check_reader": 60,
+  "check_rules": 63,
+  "check_both": 54
+ },
+ "setup_that_explains": {
+  "issues": [
+   "connection",
+   "pairing"
+  ],
+  "reviews": 357,
+  "of": 916,
+  "share": 39.0,
+  "low": 35.9,
+  "high": 42.2,
+  "equal_brand_share": 33.8,
+  "check_reader": 39,
+  "check_rules": 35,
+  "check_both": 31
+ },
+ "status_you_can_trust": {
+  "issues": [
+   "control_schedule"
+  ],
+  "reviews": 157,
+  "of": 916,
+  "share": 17.1,
+  "low": 14.8,
+  "high": 19.7,
+  "equal_brand_share": 16.5,
+  "check_reader": 14,
+  "check_rules": 15,
+  "check_both": 11
+ }
+}

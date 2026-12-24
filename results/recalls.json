@@ -1,0 +1,13 @@
+{
+ "checked_on": "2026-12-24",
+ "recalls": 3,
+ "us_units": 59660,
+ "reports": 46,
+ "years": [
+  "2023",
+  "2025",
+  "2026"
+ ],
+ "source": "https://www.saferproducts.gov/RestWebServices/Recall?format=json",
+ "hazard": "battery, charging cord or adapter overheats"
+}
