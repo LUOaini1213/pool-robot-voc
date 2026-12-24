@@ -74,3 +74,9 @@ what reviewers complain about, not how often robots fail, and not how good a rob
 Apple's terms cover the review text. The repository holds labels and statistics only: no text, no brand
 names, no app ids, and only the year of each review. Texts, the named comparison table and the named
 one-page brief stay on the author's machine.
+
+## Changes after the first commit
+
+- 2026-12-24, before any review was read: the app first picked as Brand B turned out to be a thermostat
+  app from a maker that also sells pool robots. It broke the "only for pool robots" rule and was dropped.
+  The remaining brands moved up one letter and the next brand by US ratings became Brand F.

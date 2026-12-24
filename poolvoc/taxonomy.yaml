@@ -1,0 +1,180 @@
+# Issues for robotic pool cleaner app reviews. A review can carry several.
+# `patterns` are regular expressions matched on lower-case text, at a word start.
+# `simple` is the one- or two-word version used as the plain comparison method.
+order: [connection, pairing, account_login, app_fault, control_schedule, battery_charging, missed_spots,
+        wall_climbing, filter_cleaning, stranded_offline, robot_breakdown, support_returns]
+issues:
+  connection:
+    title: Connection drops or fails
+    definition: The app cannot reach the robot, or the link keeps dropping (Wi-Fi, Bluetooth or not stated).
+    simple: [connect]
+    patterns:
+      - '(?:not|\w*n''t|never|cannot|un\w+ to|refus\w+ to|barely|hardly|stopped|fails? to|failed to|trouble|difficult\w*|difficulty|struggl\w+ to|stay|hard time|issues?|problems?|impossible to|no longer|without|half the time|try to|get (?:it|this app) to|used to)\b[^.!?]{0,45}\b(?:re)?connect'
+      - '(?:re)?connect\w*\b[^.!?]{0,30}\b(?:issues?|problems?|errors?|fail\w*|drop\w*|terrible|unreliable|poor|intermittent|sketchy|slow|bad|is not|isn''t|nightmare|worthless)'
+      - '(?:lost|los(?:es|ing|e)|no|drops?|dropping|maintain\w*|poor|terrible|horrible|frustrating|unreliable|spotty|bad) (?:the |its |bluetooth |wi-?fi |internet )*(?:connect\w+|communicat\w+)'
+      - 'disconnect'
+      - 'drop(?:s|ping|ped)?(?: \w+)? (?:out|off)'
+      - '(?:always|constantly|have to|having to|need to|must|every \w+) (?:\w+ ){0,3}reconnect'
+      - '(?:not|stopped|stops|unable to|no longer|\w*n''t|problem|errors?|issues?) (?:\w+ ){0,3}communicat'
+      - 'communication (?:error|problem|issue)'
+      - '(?:not responding|unresponsive)'
+      - '(?:\w*n''t|not|cannot|never|fails? to|unable to|won''t|struggles to) (?:\w+ ){0,2}(?:find|detect|recogni[sz]e|see|work\w* (?:on|with|over))(?: \w+){0,4} (?:wi-?fi|network|internet|router|power s\w+)'
+      - 'wi-?fi\b[^.!?]{0,30}\b(?:\w*n''t|not|never|sucks?|pointless|nightmare|terrible|horrible|bad|issues?|problems?|unsatisfactory|lets it down|useless)'
+      - '(?:says?|shows?|shown|shows it as|is|as|goes) "?(?:\w+ )?offline'
+      - 'bluetooth\b[^.!?]{0,30}\b(?:\w*n''t|not|never|inconsistent|fail\w*|patchy|unreliable|issues?|problems?)'
+      - 'connection (?:issues?|problems?|errors?)'
+      - 'connect\b[^.!?]{0,25}\b(?:no luck|no success|no dice)'
+  pairing:
+    title: First set-up or pairing fails
+    definition: The robot cannot be found, added, scanned or paired when setting up, or has to be set up again.
+    simple: [pair, setup]
+    patterns:
+      - '(?:\w*n''t|not|cannot|never|unable to|fails? to|impossible to|difficult to|trouble|refuses to|tried to|trying to) (?:\w+ ){0,3}pair(?:ing|ed)?\b'
+      - 'pairing (?:\w+ ){0,3}(?:fail\w*|issues?|problems?|errors?|nightmare|process)'
+      - '(?:\w*n''t|not|cannot|can not|never|no longer|unable to|fails? to|stopped|won''t|refuses to) (?:\w+ ){0,2}(?:find|see|sees|seeing|detect|discover|locate|recogni[sz]\w+|register|add) (?:\w+ ){0,4}(?:robot|device|cleaner|unit|bot|vacuum|vac|machine|model|serial|it)\b'
+      - '(?:qr|barcode|q code|serial number)\b'
+      - '(?:set-?\s?up|setting up|initial connection)\b[^.!?]{0,40}\b(?:fail\w*|\w*n''t|not|never|impossible|nightmare|screen|page|again|every|difficult|over|process|stuck)'
+      - '(?:past|complete|through|finish) (?:the )?(?:whole )?set-?\s?up'
+      - 'set\w* (?:\w+ ){0,3}up (?:again|every)'
+      - '(?:tap|click|clicking|press) (?:on )?(?:\w+ ){0,2}(?:robot|image|device|picture|cleaner)'
+      - '(?:forgets?|forgetting) (?:my |the )?(?:device|robot|pools?)'
+      - 'looking for your robot'
+      - '(?:won''t|not|no longer|can''t|cannot|never|stopped) (?:find\w*|see\w*|recogni[sz]\w+|detect\w*) my\b'
+  account_login:
+    title: Log-in or account trouble
+    definition: Cannot sign in or register, is signed out again and again, codes do not arrive, or a forced account.
+    simple: [login, log in]
+    patterns:
+      - '(?:re-?)?log(?:ged|ging|s)?[ -]?(?:me |you |users |you''re |it )?(?:back )?(?:in|out|on|into|off)\b(?! the (?:pool|water))'
+      - '(?:re-?)?sign(?:ed|ing|s)?[ -]?(?:me |you |you''re |my \w+ )?(?:back |up )?(?:in|out|up|off|into)\b'
+      - '(?:one[ -]time|verification|confirmation|otp|authentication|security) ?(?:pass)?(?:code|password|mode|process|email)'
+      - '(?:otp|2fa|two[ -]factor|authenticat\w+|passwords?|passkeys?)\b'
+      - 'codes? (?:\w+ ){0,4}(?:email|expired?)'
+      - '(?:email|emailed) (?:\w+ ){0,3}codes?'
+      - '(?:create|creating|make|set up|register|registering|need|requires?|for|my|your|an|new|delete\w*) (?:\w+ ){0,2}accounts?\b'
+      - '(?:can''t|cannot|unable to|not|\w*n''t|no way to|try to) (?:even )?(?:\w+ )?register\b'
+      - 'user not found'
+      - 'certificates?\b'
+  app_fault:
+    title: App crashes, hangs or stops working
+    definition: Crash, blank or stuck screen, slow, will not open or install, buggy, or stopped working (often after an update). A bare "does not work" is other.
+    simple: [crash, update]
+    patterns:
+      - 'crash'
+      - 'fr(?:eez|oze)'
+      - '(?:blank|black|white|grey|gray|empty)(?: \w+)? (?:screen|page|gradient|circle)'
+      - '(?:not|\w*n''t|never|no longer|fails? to|cannot|unable to|stuck|takes forever to|slow to|stopped|even|keeps?|spinning|infinite\w*|perpetually|constant\w*|just|endless\w*|hung|hangs?) (?:\w+ ){0,4}(?:load\w*|open(?:ing|ed)?|launch\w*|download\w*|install\w*)\b'
+      - '(?:loading|downloading) (?:\w+ )?(?:language|screen|page)'
+      - '(?:stuck|hangs?|hung|spins?|spinning|times? out|timed out)\b'
+      - '(?:bug|glitch)'
+      - '(?:un|de|re)-?\s?install'
+      - 'delet\w+ (?:\w+ ){0,3}(?:app|re-?\w+|reload\w*)'
+      - '(?:very |so |extremely |painfully |incredibly |is |are |too |super )slow\b'
+      - 'slow (?:app|to|and)'
+      - '(?:since|after|latest|last|recent|new|newest|with|every|this|an?|the|at all) (?:\w+ ){0,4}(?:updates?|updated|version|upgrade|release)\b[^!?]{0,60}\b(?:\w*n''t|not|no longer|never|broke\w*|wors\w+|stopp?\w*|useless|lost|fail\w*|kill\w*|cannot|can not|garbage|ruin\w*|disappear\w*|gone)'
+      - '(?:\w*n''t|not|no longer|never|broke\w*|worse|stopped|useless|lost|broken|unable)\b[^.!?]{0,50}\b(?:since|after|with|until) (?:\w+ ){0,4}(?:updates?|updated|version|upgrade|ios)'
+      - '(?:app|it) (?:has |just |totally |suddenly |completely |all of a sudden )*(?:stopped|quit) working'
+      - '(?:app|it) (?:is |was |totally |completely |now )*(?:broken|broke)\b'
+      - 'broken app'
+      - 'no longer work(?:s|ing)?\b'
+      - '(?:not|\w*n''t) worked (?:in|since|for)\b'
+      - 'blank\b'
+      - '(?:servers?|outage)\b'
+      - '(?:icons?|buttons?|screen|options)\b[^.!?]{0,40}\b(?:\w*n''t|not|nothing|blank|cannot|grey\w*|gray\w*)'
+  control_schedule:
+    title: Control, schedule or status missing or wrong
+    definition: Scheduling, modes, manual steering, notifications, status, map or settings are missing, wrong or not kept.
+    simple: [schedule, control]
+    patterns:
+      - '(?:schedul|timer|delayed start|shortcuts?|siri)'
+      - 'manual(?:ly)? (?:\w+ )?(?:mode|drive|steer\w*|control|driving|guid\w+|option)'
+      - '(?:remote|joystick)\b'
+      - '(?:not|\w*n''t|cannot|unable to|no way to|never|without|hard to|difficult to|difficult|let me|allow\w*)\b[^.!?]{0,30}\b(?:control\w*|chang\w+|adjust\w*|select\w*|set|access|customi[sz]e|choose)\b (?:\w+ ){0,3}(?:settings?|modes?|cycles?|programs?|functions?|features?|options?|patterns?|cleans?|cleaning|clean type)\b'
+      - '(?:\w*n''t|not|cannot|no way to|unable to|never|no) (?:\w+ ){0,4}(?:control|start|stop|turn (?:it )?on|command\w*)\b (?:\w+ ){0,3}(?:robot|cleaner|it|unit|vacuum|bot|from|with|cleaning)'
+      - '(?:no|not|\w*n''t|without|never) (?:\w+ ){0,4}(?:notif\w+|alerts?|status|history|map|real[ -]time|feedback)'
+      - 'notifications?\b'
+      - '(?:temperature|percent\w*|% complete|0% |statistics)'
+      - '(?:battery|charge|charging) (?:\w+ ){0,2}(?:level|status|indicator|percentage|information)'
+      - '(?:display|show|see|view|check|tell)\w* (?:\w+ ){0,4}battery'
+      - '(?:does|did|has|have|do) nothing\b'
+      - '(?:lack\w*|missing|limited|no|zero|less) (?:\w+ ){0,2}(?:functionality|functions?|features?|controls?)'
+      - '(?:\w*n''t|not) (?:save|remember|keep) (?:\w+ ){0,4}(?:settings?|programs?|modes?|pool)'
+      - 'forgets? (?:all )?(?:my )?settings'
+      - 'defaults? (?:mode|setting|to )'
+  battery_charging:
+    title: Battery and charging
+    definition: The robot does not charge, runs down too fast, or the charger, dock or solar panel fails.
+    simple: [battery, charge]
+    patterns:
+      - '(?:\w*n''t|not|never|won''t|stopped|stops?|fail\w*|unable to|cannot|wont|will it) (?:\w+ ){0,3}(?:charg(?:e|ing)|recharge)\b(?! (?:status|level|percent|info))'
+      - '(?:charger|charging (?:dock|station|port|cable)|solar panel)\b[^.!?]{0,60}\b(?:\w*n''t|not|never|broken?|fail\w*|stopped|burn\w*|melt\w*|leak\w*|corro\w*|delaminate)'
+      - 'battery\b[^.!?]{0,40}\b(?:dies|died|dead|fast|drain\w*|short|fail\w*|won''t|not hold|replace\w*|only last\w*|bad|goes)'
+      - '(?:hold|keep\w*|holding) (?:\w+ )?(?:a |its )?charge\b'
+      - '(?:short|poor|bad|dead|terrible) battery'
+      - 'solar charging'
+  missed_spots:
+    title: Misses spots or cleans poorly
+    definition: Leaves dirt or areas behind, wanders, tips up or gets stuck while cleaning.
+    simple: [miss, clean poorly]
+    patterns:
+      - 'miss(?:es|ed|ing)? (?:\w+ ){0,4}(?:spots?|areas?|bits?|parts?|corners?|sections?|steps?)'
+      - '(?:doesn''t|does not|didn''t|not|never|barely|lightly|hardly|poorly|half) (?:even |really |properly |fully )?clean(?:s|ing)?\b(?! (?:mode|cycle|schedule|option))'
+      - '(?:\w*n''t|not|struggles to|never) (?:\w+ ){0,3}(?:pick(?:s)? up|get(?:ting)?|suck\w*|vacuum\w*) (?:\w+ ){0,4}(?:sand|leaves|dirt|debris|stuff|dust|small|much|anything)'
+      - '(?:random(?:ly)? (?:pattern|direction|moves|goes|wanders)|willy|no logical|same (?:spot|area|place|section))'
+      - 'wheelie'
+      - '(?:front|nose)(?: \w+){0,2} lifts?'
+      - '(?:gets?|getting|got|is|constantly) stuck (?:on|in|at|under|against|around|behind)\b(?! (?:\w+ ){0,2}(?:load\w*|screens?|pages?|connect\w*|app|cycle|loop))'
+      - '(?:poor|terrible|bad|subpar|sub par|horrible|awful) (?:job|clean\w*|coverage|navigation)'
+      - '(?:not|\w*n''t) (?:\w+ ){0,3}(?:good|great|decent) (?:of a )?job'
+      - 'flips? (?:upside|over)'
+  wall_climbing:
+    title: Walls and waterline
+    definition: Does not climb or clean the walls, steps or waterline, or only does the walls.
+    simple: [wall]
+    patterns:
+      - '(?:walls?|waterline|water line|climb\w*)\b'
+  filter_cleaning:
+    title: Filter and debris basket
+    definition: The filter or basket is hard to clean, clogs, lets dirt out, or gives false filter errors.
+    simple: [filter, basket]
+    patterns:
+      - '(?:filters?|basket|canister|debris bin|filter box|in the bin|clogs?|clogged)\b'
+  stranded_offline:
+    title: Robot stranded or unreachable in the water
+    definition: Robot stays at the bottom, cannot be called back, or loses its link under water so someone must fish it out.
+    simple: [bottom, pick up]
+    patterns:
+      - '(?:bottom|deep end|middle) of (?:the |my )?pool'
+      - 'in (?:the |my )?deep end'
+      - '(?:pick-?\s?up|pickup|retriev\w+|return to (?:the )?(?:surface|edge|wall)|come up|surface)\b(?! (?:sand|leaves|dirt|debris|small|the (?:sand|leaves|dirt)|much))'
+      - '(?:fish\w*|dive|diving|dove|swim|jump|haul|hook|drag|pull) (?:\w+ ){0,3}(?:out|in to|in and|down|it up)\b'
+      - '(?:under ?water|submerged|in the water|when it''s in the pool|while (?:\w+ ){0,4}in the pool)\b'
+  robot_breakdown:
+    title: Robot stops working or breaks
+    definition: The machine itself is faulty - will not start, stops early, error lights, leaks, burnt or broken parts, needs repair.
+    simple: [broken, repair]
+    patterns:
+      - '(?:robot|cleaner|unit|machine|bot|vacuum|vac|pump|motor|power supply|control panel)\b (?:\w+ ){0,4}(?:died|dead|broke\w*|fail\w*|quit|stopped working|stops|won''t (?:start|run|turn|move|work)|not (?:start|run|turn|move)|doesn''t (?:start|run|turn|move|work)|burn\w*|leak\w*|defective|faulty)'
+      - '(?:stops|stopped|quits|shuts off|shut off) (?:\w+ ){0,3}(?:running|cleaning|after|every|mid|randomly|periodically|moving)'
+      - 'randomly stops'
+      - '(?:repair\w*|serviced|replacement|replaced|replacing|defective|faulty|burn(?:ed|t) up|water damage|corrod\w*|motor)\b'
+      - '(?:flashing|red) (?:red |\w+ )?lights?'
+      - '(?:lights? (?:flash\w*|blink\w*))'
+      - 'error codes?'
+      - 'no lights'
+  support_returns:
+    title: Support, warranty and returns
+    definition: Support is unreachable or does not help, warranty or refund disputes, or the buyer is returning it.
+    simple: [support, return]
+    patterns:
+      - '(?:customer|tech\w*|product|poor|no|zero|their|contact\w*|call\w*|get|email\w*|terrible) (?:\w+ )?(?:support|customer service|customer care)\b'
+      - '(?:app|phone|chat|the|with|good) support\b'
+      - 'support (?:line|team|ticket|request|link|is|doesn''t|never|unreachable|has|said|will|won''t|centre|center|person|rep)'
+      - '(?:customer|terrible|poor|horrible|bad|worst|their) (?:service|care)\b'
+      - '(?:no|never|not|\w*n''t|zero|cannot|nary)(?: \w+){0,4} (?:respon(?:se|d|ded|ds)|repl(?:y|ied|ies)|call(?:ed)? back|heard|acknowledg\w+)\b(?! to the)'
+      - '(?:warranty|refunds?|refunded|money back)\b'
+      - '(?:return(?:ing|ed)?|send(?:ing)?|ship(?:ping)?|sent) (?:it|this|the (?:product|robot|unit|vacuum|cleaner|item)|them|product|my \w+)(?: \w+){0,2}?(?: back)?\b(?! to (?:the )?(?:surface|edge|wall|app|home|previous))'
+      - '(?:going|sent|send|take|taking) (?:it )?back (?:soon|to (?:amazon|the store))'
+      - '(?:contacted|called|emailed) (?:\w+ ){0,3}(?:times|support|company|them|help|and)'
+      - 'help (?:number|email|desk)'
+      - '(?:no one|nobody) (?:\w+ ){0,3}(?:repl|respon|answer|call)\w*'
