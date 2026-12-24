@@ -57,6 +57,8 @@ def comparison():
 def page():
     cov, rank, chk, ev, cmp_, rec = map(load, ("coverage", "ranking", "label_check", "evidence", "compare", "recalls"))
     apps = json.loads((ROOT / "private" / "apps.json").read_text(encoding="utf-8"))
+    notes = ROOT / "private" / "notes.json"  # optional remarks that name a model
+    note = json.loads(notes.read_text(encoding="utf-8")).get("controls_without_app", "") if notes.exists() else ""
     o1, o2, o3 = ev["controls_without_app"], ev["setup_that_explains"], ev["status_you_can_trust"]
     by, first = {t["issue"]: t for t in rank["table"]}, apps["A"]["brand"].split()[0]
     n_a = cov["low_star_english_by_brand"]["A"]
@@ -71,12 +73,12 @@ Corrected for errors found in the label check, app failure is about {chk['correc
 <h2>{cmp_['models']} current models, from the brands' own pages on 24 December 2026</h2>{comparison()}
 <p>n/s: not stated on the page, which does not mean missing. BT: Bluetooth. Prices are holiday offers. Filter: finest one included. Run time: longest stated, floor only on some pages, a whole cycle on others.</p>
 <h2>Three opportunities, each with a test</h2><ol>
-<li><b>Core controls that work without the app.</b> {o1['share']}% of low-star reviews name an app failure or log-in trouble; {cmp_['say_start_on_robot']} of {cmp_['models']} pages describe starting on the robot.
-<b>Test:</b> 12 owners, logged out and router off, start a floor clean. Pass: 10 finish in 60 seconds.</li>
 <li><b>Set-up that names the cause</b> (Wi-Fi band, signal, distance) and falls back to Bluetooth. {o2['share']}% name connection or pairing.
 <b>Test:</b> 12 people, five broken home networks, old and new flow. Pass: 80% connect first time, 30 points better than the old flow.</li>
 <li><b>Status people can trust:</b> battery, time left, finished and stuck alerts, saved weekly plan. {o3['share']}% name control, schedule or status; {cmp_['say_done_alert']} of {cmp_['models']} pages mention a finish alert.
-<b>Test:</b> 10 owners, two weeks, app against a poolside camera. Pass: 95% of alerts right within 2 minutes.</li></ol>
+<b>Test:</b> 10 owners, two weeks, app against a poolside camera. Pass: 95% of alerts right within 2 minutes.</li>
+<li><b>Core controls that work without the app.</b> {o1['share']}% of low-star reviews name an app failure or log-in trouble; {cmp_['say_start_on_robot']} of {cmp_['models']} pages describe starting on the robot{note}.
+<b>Test:</b> 12 owners, logged out and router off, start a floor clean. Pass: 10 finish in 60 seconds.</li></ol>
 <p><b>Safety limit.</b> Across the category, US records show {rec['recalls']} recalls since {rec['years'][0]} (about {rec['us_units']:,} units, {rec['reports']} reports), all for overheating batteries, cords or adapters. Any charging change needs its own safety test first.</p>
 <h2>How far to trust this</h2>
 <p>Keyword rules sorted the reviews. An AI assistant, which also wrote the rules, reviewed 100 unseen ones: precision {chk['rules']['precision']:.2f}, recall {chk['rules']['recall']:.2f}.
