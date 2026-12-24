@@ -17,6 +17,8 @@ def render(root: Path, res: dict) -> str:
     eq = sorted(t, key=lambda r: -r["equal_brand_share"])
     a = cov["low_star_english_by_brand"]["A"]
     o1, o2, o3 = ev["controls_without_app"], ev["setup_that_explains"], ev["status_you_can_trust"]
+    fix, seen = chk["corrected_share"], chk["checked_by_brand"]
+    third, fourth = t[2], t[3]
     issues = "\n".join(f"| {r['title']} | {r['reviews']} | {r['share']}% ({r['low']} to {r['high']}) | "
                        f"{r['equal_brand_share']}% | {r['recent_share']}% | {_check(chk['per_issue'][r['issue']])} |" for r in t)
     brands = "\n".join(f"| {b} | " + " | ".join(str(c[k]) for k in COUNTRY) + f" | {sum(c.values())} | "
@@ -26,7 +28,8 @@ def render(root: Path, res: dict) -> str:
     return f"""# What buyers of pool-cleaning robots complain about in app reviews
 
 This project sorts {cov['valid_reviews']:,} public App Store reviews of six robotic pool cleaner apps by the problem they describe.
-In one- and two-star reviews, {top['share']}% say the app crashes, hangs or stops working and {second['share']}% say the connection fails.
+Three app problems lead the one- and two-star reviews: app failures ({top['share']}%), lost connections ({second['share']}%) and log-in trouble ({third['share']}%).
+They are too close to say which comes first: the order changes when brands count equally or labelling errors are corrected.
 These are app reviews: they show what reviewers complain about, not how often robots fail or how well they clean.
 
 Brands are called Brand A to Brand F here. Review texts, brand names and app ids are not in this repository.
@@ -42,9 +45,12 @@ Brands are called Brand A to Brand F here. Review texts, brand names and app ids
 - **The answer depends on Brand A.** It supplies {a} of the {rank['n']} reviews. If the four ranked brands count equally,
   the leader is "{eq[0]['title'].lower()}" ({eq[0]['equal_brand_share']}%) just ahead of "{eq[1]['title'].lower()}" ({eq[1]['equal_brand_share']}%).
   It ranks first in only {eq[0]['first_equal_brand']}% of redraws, so there is no clear single top complaint across brands.
+- **It also depends on labelling errors.** In the 100 checked reviews the rules marked app failure {chk['per_issue'][top['issue']]['rules']} times and the checker {chk['per_issue'][top['issue']]['reader']};
+  for connection it was {chk['per_issue'][second['issue']]['rules']} and {chk['per_issue'][second['issue']]['reader']}. Corrected for these gaps, connection is about {fix[second['issue']]:.0f}%, log-in trouble {fix[third['issue']]:.0f}% and app failure {fix[top['issue']]:.0f}%.
+  App failure stays ahead of connection in only {chk['first_stays_ahead_of_second']:.0f}% of redraws. The fourth problem stays far behind at {fix[fourth['issue']]:.0f}%.
 - **The robot itself is rarely the subject.** The rules find battery, missed spots, walls and filter in {hardware}% or less each,
   and the checker found each in at most {reader_hw} of 100 reviews. That says little about the machines: people write app reviews when the app fails.
-- {rank['no_issue_share']}% of low-star reviews are too vague to sort.
+- The rules found none of these problems in {rank['no_issue_share']}% of low-star reviews.
 
 "Rules right in the check" is the share of the rule's marks that the checker agreed with, on 100 reviews. A dash means fewer than five marks.
 
@@ -62,7 +68,7 @@ per app and country; only Brand A in the US reaches that cap. Reviews date from 
 | Change | Evidence from low-star reviews | What {cmp_['models']} current models say | Test, with the pass mark set first |
 |---|---|---|---|
 | Core controls that work without the app: start and mode buttons on the robot, local Bluetooth control with no account | {o1['share']}% ({o1['reviews']} of {o1['of']}) name an app failure or log-in trouble | {cmp_['say_start_on_robot']} of {cmp_['models']} product pages describe starting on the robot itself | 12 owners, phone logged out and router off, asked to start a floor clean. Pass: 10 finish within 60 seconds |
-| Set-up that names the cause: checks Wi-Fi band, signal and distance, and falls back to Bluetooth | {o2['share']}% ({o2['reviews']} of {o2['of']}) name connection or pairing | {cmp_['say_5ghz']} state 5 GHz Wi-Fi, {cmp_['say_24ghz_only']} says 2.4 GHz only, {cmp_['say_bluetooth_only']} state Bluetooth only, {cmp_['wireless_not_stated']} do not state the band | 12 people, five deliberately broken home networks, old and new flow. Pass: 80% connect first time and at least 30 points better than the old flow |
+| Set-up that names the cause: checks Wi-Fi band, signal and distance, and falls back to Bluetooth | {o2['share']}% ({o2['reviews']} of {o2['of']}) name connection or pairing | {cmp_['say_5ghz']} state 5 GHz Wi-Fi, {cmp_['say_24ghz_only']} says 2.4 GHz only, {cmp_['say_bluetooth_only']} mention only Bluetooth, {cmp_['wireless_not_stated']} do not state the band | 12 people, five deliberately broken home networks, old and new flow. Pass: 80% connect first time and at least 30 points better than the old flow |
 | Status people can trust: battery, time left, finished and stuck alerts, saved mode and weekly plan | {o3['share']}% ({o3['reviews']} of {o3['of']}) name control, schedule or status | {cmp_['say_done_alert']} of {cmp_['models']} mention an alert when cleaning ends; {cmp_['say_schedule']} mention a schedule | 10 owners, two weeks, app status compared with a poolside camera. Pass: 95% of alerts correct and within 2 minutes |
 
 The tests are proposals. None has been run.
@@ -84,6 +90,7 @@ The same assistant wrote the rules, so this is not an independent check. A 30-re
 
 Shares hold up better than single labels. In the 100, the rules found the three groups above in {o1['check_rules']}, {o2['check_rules']} and {o3['check_rules']}
 reviews; the checker found {o1['check_reader']}, {o2['check_reader']} and {o3['check_reader']}. The rules over-count app failures ({chk['per_issue']['app_fault']['rules']} against {chk['per_issue']['app_fault']['reader']}).
+Of the 100, {seen['A']} are about Brand A and only {seen['B'] + seen['C']} about Brands B and C, so the equal-brand column is barely checked.
 Labels for battery, missed spots, walls, filter and stranded robots are too rare in the check to be trusted.
 
 ## Limits
@@ -112,8 +119,8 @@ Safety Commission, public domain. Built with AI assistance.
 ## 中文摘要
 
 1. 整理了六个泳池清洁机器人应用在美、加、英、澳四国的 {cov['valid_reviews']:,} 条苹果商店公开评论，按问题分类。
-2. 一、二星评论里，{top['share']}% 说应用闪退、卡死或停用，{second['share']}% 说连不上或老断线，{by['account_login']['share']}% 说登录有问题。
-3. 其中约三分之二来自同一个品牌；四个品牌各算一份时，连接问题略高于应用故障，没有明显的第一名。
+2. 一、二星评论里，{top['share']}% 说应用闪退、卡死或停用，{second['share']}% 说连不上或老断线，{by['account_login']['share']}% 说登录有问题；三者太接近，分不出第一。
+3. 其中约三分之二来自同一个品牌；四个品牌各算一份，或按复查结果校正规则误差后，连接问题都略高于应用故障。
 4. 分类用关键词规则，抽 100 条由 AI 助手复查，F1 为 {chk['rules']['f1']}；本人复查 30 条待做。
 5. 应用评论不等于机器口碑；三个产品改进方向都写了验证办法，还没有做过测试。
 """

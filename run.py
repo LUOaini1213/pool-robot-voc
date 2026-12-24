@@ -11,7 +11,7 @@ import numpy as np
 from poolvoc.dataset import LOW
 from poolvoc.readme import render
 from poolvoc.rules import ISSUES, taxonomy
-from poolvoc.stats import first_place, score, shares, wilson
+from poolvoc.stats import corrected, first_place, score, shares, stays_ahead, wilson
 
 ROOT = Path(__file__).resolve().parent
 MIN_LOW = 30  # brands with fewer low-star reviews are not ranked
@@ -84,8 +84,14 @@ def check(rows: list[dict]) -> dict:
         per[i] = {"reader": real, "rules": marked, "both": tp,
                   "precision": round(tp / marked, 2) if marked else None, "recall": round(tp / real, 2) if real else None,
                   "usable": bool(marked and tp / marked >= 0.6)}
+    low = matrix([r for r in rows if int(r["rating"]) <= LOW and r["english"] == "1"]).mean(axis=0)
+    top = np.argsort(-low, kind="stable")[:4]
+    fixed = {ISSUES[j]: pct(corrected(low[j], truth[:, j], rules[:, j])) for j in top}
+    brands = [by_id[i]["brand"] for i in ids]
     return {"checked_by": "an AI assistant, which also wrote the rules", "rules": score(truth, rules),
-            "simple": score(truth, simple), "per_issue": per}
+            "simple": score(truth, simple), "per_issue": per, "corrected_share": fixed,
+            "first_stays_ahead_of_second": pct(stays_ahead(low[top[:2]], truth[:, top[:2]], rules[:, top[:2]])),
+            "checked_by_brand": {b: brands.count(b) for b in "ABCDEF"}}
 
 
 def evidence(low: list[dict], rows: list[dict]) -> dict:

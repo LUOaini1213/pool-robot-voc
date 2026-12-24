@@ -1,7 +1,8 @@
 # What buyers of pool-cleaning robots complain about in app reviews
 
 This project sorts 1,301 public App Store reviews of six robotic pool cleaner apps by the problem they describe.
-In one- and two-star reviews, 40.0% say the app crashes, hangs or stops working and 35.2% say the connection fails.
+Three app problems lead the one- and two-star reviews: app failures (40.0%), lost connections (35.2%) and log-in trouble (30.8%).
+They are too close to say which comes first: the order changes when brands count equally or labelling errors are corrected.
 These are app reviews: they show what reviewers complain about, not how often robots fail or how well they clean.
 
 Brands are called Brand A to Brand F here. Review texts, brand names and app ids are not in this repository.
@@ -28,9 +29,12 @@ Brands are called Brand A to Brand F here. Review texts, brand names and app ids
 - **The answer depends on Brand A.** It supplies 613 of the 916 reviews. If the four ranked brands count equally,
   the leader is "connection drops or fails" (30.6%) just ahead of "app crashes, hangs or stops working" (29.0%).
   It ranks first in only 55.0% of redraws, so there is no clear single top complaint across brands.
+- **It also depends on labelling errors.** In the 100 checked reviews the rules marked app failure 45 times and the checker 37;
+  for connection it was 30 and 32. Corrected for these gaps, connection is about 37%, log-in trouble 33% and app failure 32%.
+  App failure stays ahead of connection in only 14% of redraws. The fourth problem stays far behind at 16%.
 - **The robot itself is rarely the subject.** The rules find battery, missed spots, walls and filter in 2.7% or less each,
   and the checker found each in at most 3 of 100 reviews. That says little about the machines: people write app reviews when the app fails.
-- 11.0% of low-star reviews are too vague to sort.
+- The rules found none of these problems in 11.0% of low-star reviews.
 
 "Rules right in the check" is the share of the rule's marks that the checker agreed with, on 100 reviews. A dash means fewer than five marks.
 
@@ -53,7 +57,7 @@ per app and country; only Brand A in the US reaches that cap. Reviews date from 
 | Change | Evidence from low-star reviews | What 8 current models say | Test, with the pass mark set first |
 |---|---|---|---|
 | Core controls that work without the app: start and mode buttons on the robot, local Bluetooth control with no account | 60.5% (554 of 916) name an app failure or log-in trouble | 2 of 8 product pages describe starting on the robot itself | 12 owners, phone logged out and router off, asked to start a floor clean. Pass: 10 finish within 60 seconds |
-| Set-up that names the cause: checks Wi-Fi band, signal and distance, and falls back to Bluetooth | 39.0% (357 of 916) name connection or pairing | 2 state 5 GHz Wi-Fi, 1 says 2.4 GHz only, 2 state Bluetooth only, 3 do not state the band | 12 people, five deliberately broken home networks, old and new flow. Pass: 80% connect first time and at least 30 points better than the old flow |
+| Set-up that names the cause: checks Wi-Fi band, signal and distance, and falls back to Bluetooth | 39.0% (357 of 916) name connection or pairing | 2 state 5 GHz Wi-Fi, 1 says 2.4 GHz only, 2 mention only Bluetooth, 3 do not state the band | 12 people, five deliberately broken home networks, old and new flow. Pass: 80% connect first time and at least 30 points better than the old flow |
 | Status people can trust: battery, time left, finished and stuck alerts, saved mode and weekly plan | 17.1% (157 of 916) name control, schedule or status | 2 of 8 mention an alert when cleaning ends; 5 mention a schedule | 10 owners, two weeks, app status compared with a poolside camera. Pass: 95% of alerts correct and within 2 minutes |
 
 The tests are proposals. None has been run.
@@ -75,6 +79,7 @@ The same assistant wrote the rules, so this is not an independent check. A 30-re
 
 Shares hold up better than single labels. In the 100, the rules found the three groups above in 63, 35 and 15
 reviews; the checker found 60, 39 and 14. The rules over-count app failures (45 against 37).
+Of the 100, 74 are about Brand A and only 4 about Brands B and C, so the equal-brand column is barely checked.
 Labels for battery, missed spots, walls, filter and stranded robots are too rare in the check to be trusted.
 
 ## Limits
@@ -91,7 +96,7 @@ Labels for battery, missed spots, walls, filter and stranded robots are too rare
 pip install -r requirements.txt
 python run.py          # rebuilds results/ and this README from data/labels.csv
 python -m pytest -q
-python tools/mutation_check.py   # breaks the code 18 ways; 18 were caught by the tests
+python tools/mutation_check.py   # breaks the code 21 ways; 21 were caught by the tests
 ```
 
 Labels can be recomputed; review texts cannot be shared, so re-labelling needs your own pull:
@@ -103,7 +108,7 @@ Safety Commission, public domain. Built with AI assistance.
 ## 中文摘要
 
 1. 整理了六个泳池清洁机器人应用在美、加、英、澳四国的 1,301 条苹果商店公开评论，按问题分类。
-2. 一、二星评论里，40.0% 说应用闪退、卡死或停用，35.2% 说连不上或老断线，30.8% 说登录有问题。
-3. 其中约三分之二来自同一个品牌；四个品牌各算一份时，连接问题略高于应用故障，没有明显的第一名。
+2. 一、二星评论里，40.0% 说应用闪退、卡死或停用，35.2% 说连不上或老断线，30.8% 说登录有问题；三者太接近，分不出第一。
+3. 其中约三分之二来自同一个品牌；四个品牌各算一份，或按复查结果校正规则误差后，连接问题都略高于应用故障。
 4. 分类用关键词规则，抽 100 条由 AI 助手复查，F1 为 0.772；本人复查 30 条待做。
 5. 应用评论不等于机器口碑；三个产品改进方向都写了验证办法，还没有做过测试。

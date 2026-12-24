@@ -14,7 +14,7 @@
  "say_24ghz_only": 1,
  "say_bluetooth_only": 2,
  "wireless_not_stated": 3,
- "say_control_under_water": 1,
+ "say_control_under_water": 0,
  "say_done_alert": 2,
  "say_comes_to_edge": 7,
  "say_schedule": 5

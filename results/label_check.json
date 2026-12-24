@@ -125,5 +125,20 @@
    "recall": 0.83,
    "usable": true
   }
+ },
+ "corrected_share": {
+  "app_fault": 32.0,
+  "connection": 37.2,
+  "account_login": 32.8,
+  "control_schedule": 16.1
+ },
+ "first_stays_ahead_of_second": 14.5,
+ "checked_by_brand": {
+  "A": 74,
+  "B": 3,
+  "C": 1,
+  "D": 19,
+  "E": 3,
+  "F": 0
  }
 }

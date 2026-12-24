@@ -1,6 +1,6 @@
 {
- "mutations": 18,
- "caught": 18,
+ "mutations": 21,
+ "caught": 21,
  "results": [
   {
    "file": "poolvoc/dataset.py",
@@ -25,6 +25,12 @@
    "broken": "wrong split between tuning and checking",
    "caught": true,
    "by": "test_split_is_low_star_english_only_and_40_60"
+  },
+  {
+   "file": "poolvoc/dataset.py",
+   "broken": "one foreign word drops an English review",
+   "caught": true,
+   "by": "test_english_check"
   },
   {
    "file": "poolvoc/rules.py",
@@ -85,6 +91,18 @@
    "broken": "a partly right review counts as fully right",
    "caught": true,
    "by": "test_score"
+  },
+  {
+   "file": "poolvoc/stats.py",
+   "broken": "labelling errors are corrected the wrong way",
+   "caught": true,
+   "by": "test_correction_moves_the_share_towards_the_checker"
+  },
+  {
+   "file": "poolvoc/stats.py",
+   "broken": "the order ignores labelling errors",
+   "caught": true,
+   "by": "test_order_can_flip_after_correction"
   },
   {
    "file": "run.py",

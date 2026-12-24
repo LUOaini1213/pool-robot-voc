@@ -4,7 +4,7 @@ import pytest
 
 from poolvoc.dataset import is_english, split, valid_reviews
 from poolvoc.rules import ISSUES, label, mask, taxonomy
-from poolvoc.stats import first_place, score, shares, wilson
+from poolvoc.stats import corrected, first_place, score, shares, stays_ahead, wilson
 
 
 def row(key, text="Great little machine for a small pool", brand="A", rating=1, title=""):
@@ -20,6 +20,7 @@ def test_cleaning_drops_empty_and_repeated():
 
 def test_english_check():
     assert is_english("Garbage")
+    assert is_english("Une disaster")  # a single foreign word is not enough to drop a review
     assert is_english("The app is good but the pool robot is not")
     assert not is_english("Le robot ne marche pas et je ne peux pas me connecter avec")
     assert not is_english("\u6cf3\u6c60\u673a\u5668\u4eba")
@@ -100,6 +101,18 @@ def test_first_place():
     # redrawing within brands keeps each brand's size, so B can never outgrow A
     marks = np.array([[1, 0]] * 11 + [[0, 1]] * 9, dtype=bool)
     assert first_place(marks, np.array(["A"] * 11 + ["B"] * 9), n_boot=200).tolist() == [1.0, 0.0]
+
+
+def test_correction_moves_the_share_towards_the_checker():
+    truth, guess = np.array([1, 0, 0, 0], dtype=bool), np.array([1, 1, 0, 0], dtype=bool)
+    assert corrected(0.5, truth, guess) == 0.25  # rules marked twice as many as the checker
+
+
+def test_order_can_flip_after_correction():
+    truth = np.zeros((20, 2), dtype=bool)
+    guess = np.array([[1, 0]] * 20, dtype=bool)  # issue 0 is always a false alarm
+    assert stays_ahead((0.6, 0.5), truth, guess, n_boot=50) == 0.0
+    assert stays_ahead((0.6, 0.5), truth, truth, n_boot=50) == 1.0
 
 
 def test_score():

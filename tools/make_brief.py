@@ -41,7 +41,7 @@ def comparison():
     with open(ROOT / "private" / "compare.csv", encoding="utf-8-sig") as f:
         for c in csv.DictReader(f):
             cells[c["model"]][c["field"]] = c["value"].replace("not stated", "n/s")
-    head = "<tr><th>Model</th><th class=n>Price</th><th class=n>Floor run</th><th class=n>Filter</th><th class=n>Weight</th><th>Start on robot</th><th>Wireless link</th><th>Schedule</th></tr>"
+    head = "<tr><th>Model</th><th class=n>Price</th><th class=n>Run time</th><th class=n>Filter</th><th class=n>Weight</th><th>Start on robot</th><th>Wireless link</th><th>Schedule</th></tr>"
 
     def unit(v, u):
         return v if v == "n/s" else f"{v} {u}"
@@ -66,9 +66,10 @@ def page():
 {cov['years'][0]} to {cov['years'][1]}. <b>App reviews are not machine ratings:</b> they show what reviewers complain about, not how often robots fail.</p>
 <h2>What the {rank['n']} one- and two-star reviews are about</h2>{chart(rank['table'])}
 <p>Bar: share of reviews (one review can name several problems). Line: 95% range. Circle: share if the four brands with 30 or more
-low-star reviews count equally. {first} supplies {n_a} of the {rank['n']} reviews; with equal weights, connection ({by['connection']['equal_brand_share']}%) and app failure ({by['app_fault']['equal_brand_share']}%) are too close to rank.</p>
+low-star reviews count equally. {first} supplies {n_a} of the {rank['n']} reviews; with equal weights, connection ({by['connection']['equal_brand_share']}%) and app failure ({by['app_fault']['equal_brand_share']}%) are too close to rank.
+Corrected for errors found in the label check, app failure is about {chk['corrected_share']['app_fault']:.0f}%, connection {chk['corrected_share']['connection']:.0f}% and log-in {chk['corrected_share']['account_login']:.0f}%: three problems of similar size, no clear first.</p>
 <h2>{cmp_['models']} current models, from the brands' own pages on 24 December 2026</h2>{comparison()}
-<p>n/s: not stated on the page, which does not mean missing. BT: Bluetooth. Prices are holiday offers. Filter: finest one included. Floor run: longest stated.</p>
+<p>n/s: not stated on the page, which does not mean missing. BT: Bluetooth. Prices are holiday offers. Filter: finest one included. Run time: longest stated, floor only on some pages, a whole cycle on others.</p>
 <h2>Three opportunities, each with a test</h2><ol>
 <li><b>Core controls that work without the app.</b> {o1['share']}% of low-star reviews name an app failure or log-in trouble; {cmp_['say_start_on_robot']} of {cmp_['models']} pages describe starting on the robot.
 <b>Test:</b> 12 owners, logged out and router off, start a floor clean. Pass: 10 finish in 60 seconds.</li>

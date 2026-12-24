@@ -37,6 +37,18 @@ def first_place(marks: np.ndarray, brands: np.ndarray, use: list[str] | None = N
     return wins / n_boot
 
 
+def corrected(share: float, truth: np.ndarray, guess: np.ndarray) -> float:
+    """A rule-based share, moved by the gap between checker and rules on the checked random sample."""
+    return float(share + truth.mean() - guess.mean())
+
+
+def stays_ahead(share: tuple[float, float], truth: np.ndarray, guess: np.ndarray, n_boot: int = 2000, seed: int = 0) -> float:
+    """How often issue 0 stays ahead of issue 1 after that correction, when the checked reviews are redrawn."""
+    rng, gap = np.random.default_rng(seed), truth.astype(float) - guess
+    moves = np.array([gap[rng.integers(0, len(gap), len(gap))].mean(axis=0) for _ in range(n_boot)])
+    return float(np.mean(share[0] + moves[:, 0] > share[1] + moves[:, 1]))
+
+
 def score(truth: np.ndarray, guess: np.ndarray) -> dict:
     """Exact-set match and precision, recall, F1 over all issue marks."""
     tp, fp, fn = int((truth & guess).sum()), int((~truth & guess).sum()), int((truth & ~guess).sum())
